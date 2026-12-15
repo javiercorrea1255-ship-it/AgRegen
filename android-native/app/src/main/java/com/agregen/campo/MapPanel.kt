@@ -56,7 +56,7 @@ fun MapPanel(
         mv.overlays.clear()
         if (polygon.size >= 3) {
             mv.overlays.add(Polygon(mv).apply {
-                points = polygon + polygon.first()
+                setPoints(polygon + polygon.first())
                 outlinePaint.color = Color.rgb(250, 204, 21)
                 outlinePaint.strokeWidth = 5f
                 fillPaint.color = Color.argb(40, 250, 204, 21)

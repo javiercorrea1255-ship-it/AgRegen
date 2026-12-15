@@ -385,7 +385,7 @@ function PostCard({
 
   const handleShare = (e: React.MouseEvent) => {
     e.stopPropagation();
-    const url = `${window.location.origin}/community?post=${post.id}`;
+    const url = `${document.documentElement.classList.contains("native-app") ? "https://ag-regen.com" : window.location.origin}/community?post=${post.id}`;
     navigator.clipboard.writeText(url).then(() => {
       toast({ title: t("community.linkCopied") });
     });

@@ -3,6 +3,9 @@ import App from "./App";
 import "./index.css";
 import "leaflet/dist/leaflet.css";
 import { registerServiceWorker } from "./lib/register-sw";
+import { setupNativeApp, isNativeApp } from "./lib/native-app";
+
+setupNativeApp();
 
 // Defense-in-depth cleanup for legacy SEO shell elements. The current SSR
 // pipeline (see `server/ssr/shell.ts`) no longer injects ANY visible SEO body
@@ -21,4 +24,4 @@ const rootEl = document.getElementById("root")!;
 rootEl.replaceChildren();
 createRoot(rootEl).render(<App />);
 
-registerServiceWorker();
+if (!isNativeApp()) registerServiceWorker();

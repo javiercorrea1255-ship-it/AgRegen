@@ -20,6 +20,7 @@ const DISMISS_TTL_MS = 7 * 24 * 60 * 60 * 1000; // hide for 7 days after dismiss
 
 function isStandalone(): boolean {
   if (typeof window === "undefined") return false;
+  if (document.documentElement.classList.contains("native-app")) return true;
   if (window.matchMedia?.("(display-mode: standalone)").matches) return true;
   // iOS Safari
   return Boolean((window.navigator as { standalone?: boolean }).standalone);
